@@ -1,0 +1,67 @@
+[
+  {
+    "title": "National Scholarship Portal (NSP)",
+    "category": "scholarship",
+    "link": "https://scholarships.gov.in/",
+    "description": "Government of India ka official portal jaha central aur kai state scholarship schemes ke liye apply hota hai. Pehle One Time Registration (OTR) karna padta hai, jo Aadhaar se bana 14-digit number hai aur poori padhai ke liye chalta hai. Ek merit-based aur ek ya zyada welfare-based scheme ke liye apply kar sakte ho.",
+    "eligibility": "Scheme ke hisaab se alag. Portal par 'Scholarship Eligibility' se apni scheme check karo. Disabled students ko pehle UDID portal par consent dena hota hai.",
+    "reward": "Scheme ke hisaab se alag, official scheme page par amount dekho",
+    "payout_method": "Seedha bank account me (DBT), account Aadhaar se linked hona chahiye",
+    "verified_on": "2026-12-21",
+    "status": "active"
+  },
+  {
+    "title": "UP Scholarship Portal (Uttar Pradesh)",
+    "category": "scholarship",
+    "link": "https://scholarship.up.gov.in/",
+    "description": "UP Samaj Kalyan Vibhag ka official portal: Pre-Matric (Class 9-10), Post-Matric Intermediate (Class 11-12) aur Dashmottar (UG, PG, Diploma, ITI) scholarship aur fee reimbursement. Application saal me ek baar khulti hai, OTR zaroori hai, application fee nahi lagti.",
+    "eligibility": "UP ke niwasi. General, OBC, SC, ST aur Minority categories. Income limit category ke hisaab se alag, portal par dekho.",
+    "reward": "Class aur category ke hisaab se alag, portal par amount dekho",
+    "payout_method": "Seedha bank account me (DBT), account Aadhaar se linked hona chahiye",
+    "states": ["Uttar Pradesh"],
+    "education": ["school", "senior", "diploma", "ug", "pg"],
+    "verified_on": "2026-12-21",
+    "status": "active"
+  },
+  {
+    "title": "NMMSS: National Means-cum-Merit Scholarship (NSP ke through)",
+    "category": "scholarship",
+    "link": "https://scholarships.gov.in/",
+    "description": "Class 9 ke government, government-aided aur local body school ke students ke liye, kam income wale families ko. Har saal naye scholarships milte hain aur shartein poori hone par Class 12 tak chal sakti hai.",
+    "eligibility": "Class 9 me government/aided/local body school me padhna. Income aur marks ki shart NSP par dekho.",
+    "reward": "Official scheme page par dekho",
+    "education": ["school", "senior"],
+    "verified_on": "2026-12-21",
+    "status": "hidden"
+  },
+  {
+    "title": "Internshala",
+    "category": "jobs",
+    "link": "https://internshala.com/",
+    "description": "Internships aur fresher jobs ki website. Company aur role ke hisaab se stipend alag hota hai.",
+    "eligibility": "Koi bhi student ya fresher. Profile bharke apply karo.",
+    "reward": "Stipend internship ke hisaab se alag",
+    "verified_on": "2026-12-21",
+    "status": "hidden"
+  },
+  {
+    "title": "Unstop",
+    "category": "jobs",
+    "link": "https://unstop.com/",
+    "description": "Competitions, hackathons, internships aur jobs ek jagah. Kai opportunities me prize ya stipend hota hai.",
+    "eligibility": "Zyadatar college students. Har opportunity ki apni shart hoti hai.",
+    "reward": "Opportunity ke hisaab se alag",
+    "verified_on": "2026-12-21",
+    "status": "hidden"
+  },
+  {
+    "title": "Buddy4Study",
+    "category": "scholarship",
+    "link": "https://www.buddy4study.com/",
+    "description": "Government aur private scholarships ki list. Ye ek aggregator hai, isliye apply karne se pehle official provider ka page zaroor check karo.",
+    "eligibility": "Scholarship ke hisaab se alag",
+    "reward": "Scholarship ke hisaab se alag",
+    "verified_on": "2026-12-21",
+    "status": "hidden"
+  }
+]
