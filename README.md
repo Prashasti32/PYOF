@@ -1,71 +1,92 @@
-# PYOF — Pay Your Own Fee
+# PYOF - Pay Your Own Fee
 
-### Discover opportunities. Build your future.
-
-PYOF is a student-focused platform that brings scholarships, internships, jobs, freelancing, and app or website testing opportunities together in one place.
-
-It helps students discover opportunities based on their education, location, age, and available devices.
-
----
+PYOF is a Node.js and PostgreSQL platform that helps students discover scholarships, internships, jobs, freelancing work, and app or website testing opportunities.
 
 ## Features
 
-- **User Authentication** — Account creation and login with unique usernames and password hashing.
-- **Personalized Recommendations** — Opportunities based on age, education, state, and available devices.
-- **Opportunity Discovery** — Explore scholarships, internships, jobs, freelancing, and testing opportunities.
-- **Save Opportunities** — Bookmark opportunities to revisit later.
-- **Community Feedback** — Mark opportunities as Useful or Not Useful.
-- **Report Listings** — Report broken links, suspicious details, or incorrect information.
-- **Verification Tracking** — Verification dates and warnings for older listings.
-- **Automatic Expiry** — Expired opportunities are automatically hidden.
-- **Admin Dashboard** — Manage opportunities and review user reports.
-- **Login Protection** — Rate limiting to reduce repeated login attempts.
+- Account signup and login with hashed passwords and JWT cookies
+- Profiles with age, education, state, devices, and language preferences
+- Opportunity search and filters
+- Personalized recommendations
+- Saved opportunities
+- Useful or not-useful community feedback
+- Listing reports and an admin review dashboard
+- Admin tools to add, edit, hide, and remove opportunities
+- Automatic hiding of expired opportunities
+- English and Hindi interface support
 
 ## Tech Stack
 
-- **HTML5** — Page structure and content
-- **CSS3** — Styling and responsive layout
-- **JavaScript** — Frontend functionality and interactions
-- **Node.js** — Server-side JavaScript runtime
-- **Express.js** — Backend framework and APIs
-- **PostgreSQL** — Relational database
-- **JWT Cookies** — Authentication
-- **bcrypt** — Password hashing
+- HTML, CSS, and vanilla JavaScript
+- Node.js 18+
+- Express.js
+- PostgreSQL
+- `pg` for database access
+- `bcryptjs` for password hashing
+- `jsonwebtoken` for authentication
+- `cookie-parser` and `dotenv`
 
-## Requirements
+## Prerequisites
 
-- [Node.js 18 or later](https://nodejs.org/)
-- [PostgreSQL](https://www.postgresql.org/)
+- Node.js 18 or newer
 - npm
+- PostgreSQL
 
-## Getting Started
+## Local Setup
 
-### 1. Clone the repository
+### 1. Clone and install
 
 ```bash
 git clone https://github.com/Prashasti32/PYOF.git
 cd PYOF
-```
-
-### 2. Install dependencies
-
-```bash
 npm install
 ```
 
-### 3. Create the database
+### 2. Create a PostgreSQL database
 
-Create a PostgreSQL database named `pyof`.
+Create a database named `pyof` using your PostgreSQL client:
 
-### 4. Configure environment variables
+```sql
+CREATE DATABASE pyof;
+```
 
-Create a `.env` file in the project root:
+### 3. Configure environment variables
+
+Create `.env` in the project root:
 
 ```env
 DATABASE_URL=postgres://postgres:YOUR_PASSWORD@localhost:5432/pyof
-JWT_SECRET=your_long_random_secret
+JWT_SECRET=replace-with-a-long-random-secret
 ADMIN_USERNAME=your_admin_username
+PORT=3000
+DATABASE_SSL=false
+NODE_ENV=development
 ```
+
+`DATABASE_URL` and `JWT_SECRET` are the important values. `DATABASE_URL` is required; the server exits if it is missing.
+
+- `DATABASE_SSL=true` enables SSL for hosted PostgreSQL connections.
+- `ADMIN_USERNAME` is a case-insensitive username that receives admin access after signup.
+- `PORT` defaults to `3000`.
+- `NODE_ENV=production` enables production cookie security behavior.
+
+Generate a strong JWT secret with:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+### 4. Start the database schema
+
+The application creates or updates the required tables automatically during startup. You do not need to run `schema.sql` manually.
+
+To load the included example opportunities:
+
+```bash
+npm run seed
+```
+
+The seed script reads `data/seed.json` and skips duplicate title-and-link pairs.
 
 ### 5. Start the application
 
@@ -73,57 +94,25 @@ ADMIN_USERNAME=your_admin_username
 npm start
 ```
 
-Open the application at:
-
-`http://localhost:3000`
+Open [http://localhost:3000](http://localhost:3000).
 
 ## Admin Account
 
-Set `ADMIN_USERNAME` in your `.env` file before registering the admin account.
+Set `ADMIN_USERNAME` in `.env` before creating the account. Sign up with exactly that username, without requiring it to differ in capitalization.
 
-Register using that username to access the Admin section. Keep the admin password private.
+The admin dashboard is available to that account after login.
 
-## Database and Data Storage
+Keep the admin password and `JWT_SECRET` private.
 
-PYOF uses PostgreSQL to store account information, profiles, opportunities, saved items, and user feedback.
+## Data and Database
 
-- Usernames are normalized to lowercase.
-- Database constraints prevent duplicate usernames.
-- User-specific data is associated with internal user IDs.
-- Logging out does not remove stored account data.
+PYOF stores users, profiles, opportunities, bookmarks, votes, and reports in PostgreSQL. The database schema is in `schema.sql`.
+
+- Usernames are stored and checked in lowercase.
+- Passwords are hashed; plain-text passwords are not stored.
+- JWT authentication is stored in an HTTP cookie.
+- Logout does not delete stored account data.
 - Regular database backups are recommended.
-
-## Managing Opportunities
-
-Opportunities can be added, edited, and deleted through the Admin dashboard.
-
-Initial opportunity data can also be maintained in `data/seed.json`.
-
-To import seed data:
-
-```bash
-npm run seed
-```
-
-Duplicate entries are skipped by the seed script.
-
-Always check an opportunity's official website before publishing it.
-
-## Deployment
-
-PYOF can be deployed using a Node.js hosting service and a managed PostgreSQL database.
-
-Configure the following environment variables on the hosting platform:
-
-```env
-DATABASE_URL=your_database_connection_string
-JWT_SECRET=your_long_random_secret
-ADMIN_USERNAME=your_admin_username
-DATABASE_SSL=true
-NODE_ENV=production
-```
-
-Follow your hosting provider's database SSL requirements and maintain regular backups.
 
 ## Project Structure
 
@@ -132,8 +121,8 @@ PYOF/
 ├── data/
 │   └── seed.json
 ├── public/
-│   ├── index.html
 │   ├── app.js
+│   ├── index.html
 │   └── style.css
 ├── db.js
 ├── lib.js
@@ -145,15 +134,26 @@ PYOF/
 └── README.md
 ```
 
-## Future Improvements
+## Available Scripts
 
-- **Smarter Opportunity Matching** — More precise recommendations based on individual profiles and eligibility.
-- **Multi-language Support** — Making the platform accessible in different languages.
-- **AI-Powered Updates** — Automating opportunity updates and keeping information current.
-- **Automated Report Review** — Using AI to review user reports and reduce manual admin intervention.
+| Command | Description |
+| --- | --- |
+| `npm start` | Start the Express server |
+| `npm run seed` | Create the schema and import `data/seed.json` |
 
----
+## Deployment
 
-**PYOF — Pay Your Own Fee**
+Use a Node.js host with managed PostgreSQL.
 
-A platform built to help students discover opportunities and take the next step.
+Set at least these environment variables:
+
+```env
+DATABASE_URL=your_postgresql_connection_string
+JWT_SECRET=your_long_random_secret
+ADMIN_USERNAME=your_admin_username
+DATABASE_SSL=true
+PORT=3000
+NODE_ENV=production
+```
+
+Use the hosting provider's PostgreSQL connection string and SSL configuration. Deploy the project without committing `.env` or database credentials.
