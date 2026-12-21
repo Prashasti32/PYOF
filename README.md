@@ -52,7 +52,7 @@ The idea behind PYOF is to make it easier for students to find opportunities tha
 
 
 
-**Built With-**
+## **Built With-**
 
 
 
@@ -190,15 +190,15 @@ PYOF uses PostgreSQL to store account information, profiles, opportunities, save
 
 
 
-\- Usernames are normalized to lowercase.
+- Usernames are normalized to lowercase.
 
-\- Database constraints prevent duplicate usernames.
+- Database constraints prevent duplicate usernames.
 
-\- User-specific data is associated with internal user IDs.
+- User-specific data is associated with internal user IDs.
 
-\- Logging out does not remove stored account data.
+- Logging out does not remove stored account data.
 
-\- Regular database backups are recommended.
+- Regular database backups are recommended.
 
 
 ## Managing Opportunities-
